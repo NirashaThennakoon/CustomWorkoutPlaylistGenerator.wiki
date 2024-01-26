@@ -89,7 +89,16 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+The Custom Workout Playlist Generator API is designed to facilitate the creation and management of personalized workout playlists for users. In this context, the main concepts revolve around users, workouts, music tracks, and genres.
+
+Users: The API allows users to manage their profiles, encompassing basic information and activity details. A user profile contains information such as the user's personal details and their workout activity. 
+Music Playlists: The API maintains a catalog of available music playlists, serving as a resource for users to choose from when creating their workout playlists. Music tracks represent individual songs that users can incorporate into their workouts, enhancing the overall exercise experience.
+Workouts: Workouts are a central concept, allowing users to create, read, update, and delete workout information. Users can retrieve details about existing workouts, modify workout details, and even create new workouts. Workouts play a pivotal role in the customization of playlists, as they define the structure and content of each exercise session.
+Genres: Genres are another key concept in the API, providing a list of music genres suitable for workouts. Users can explore these genres to find tracks that align with their preferences and fitness goals. The inclusion of genres adds an extra layer of personalization to the workout playlist creation process.
+
+Relations Among Concepts:
+Users can create and manage workouts, forming an association between the user profile and workout concepts. Workouts are linked to music tracks, as users select specific tracks to include in their workout routines. Genres influence the selection of music tracks, creating a relationship between the genres and music tracks concepts. Users can modify their profiles, affecting their overall engagement with the API and potentially influencing the workout creation process.
+
 
 ---
 
