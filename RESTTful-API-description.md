@@ -119,26 +119,9 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-To gain a deeper understanding of existing solutions in the domain of workout playlist generation, we explored various APIs. One notable API that shares similarities with our Custom Workout Playlist Generator API is the Spotify API. The Spotify API is a comprehensive platform that provides functionality for creating, managing, and personalizing playlists, aligning with the core features of our API.
+:pencil2: *Write your description here*
 
-Functionality of the Spotify API:
-
-The Spotify API offers a range of functionalities that resonate with our Custom Workout Playlist Generator API. It allows users to manage their profiles, create, read, update, and delete playlists, and access a vast catalog of music tracks. Users can explore different genres and select specific tracks to include in their playlists, enhancing the overall customization experience. The API also provides features for retrieving user activity, such as recently played tracks and user playlists.
-
-Classification of the Spotify API:
-
-The Spotify API falls under the category of CRUD REST (Create, Read, Update, Delete Representational State Transfer) as it allows users to perform basic operations on resources like playlists and tracks. It also incorporates elements of pure REST by adhering to RESTful principles, emphasizing stateless communication and resource-oriented design. The API is not strictly RPC (Remote Procedure Call) based, as it emphasizes resource manipulation over method invocation.
-
-Example Client Using the Spotify API:
-
-A notable example of a client using the Spotify API is the application "Runkeeper." Runkeeper integrates with the Spotify API to enhance the workout experience for its users. The integration allows Runkeeper users to sync their Spotify playlists directly with the app, providing a seamless music experience during their workouts. This exemplifies how third-party applications can leverage the Spotify API to enhance their functionality.
-
-Distinguishing our workout playlist API from Spotify
-
-In contrast to Spotify's emphasis on user-generated playlists and general song recommendations, our Custom Workout Playlist Generator API aims to offer a highly personalized music experience. Our application considers not only playlists created by individuals but also integrates specific workout types and patterns into the playlist curation process. This distinction sets our API apart, as it goes beyond generic recommendations, providing a unique and tailored approach to enhance the workout journey for our users.
-
-
-This exploration of the Spotify API serves as a valuable reference point for our Custom Workout Playlist Generator API, informing our design choices and offering insights into industry best practices.
+---
 
 
 
@@ -161,7 +144,26 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-:pencil2: *Write your text here*
+To gain a deeper understanding of existing solutions in the domain of workout playlist generation, we explored various APIs. One notable API that shares similarities with our Custom Workout Playlist Generator API is the Spotify API. The Spotify API is a comprehensive platform that provides functionality for creating, managing, and personalizing playlists, aligning with the core features of our API.
+
+Functionality of the Spotify API:
+
+The Spotify API offers a range of functionalities that resonate with our Custom Workout Playlist Generator API. It allows users to manage their profiles, create, read, update, and delete playlists, and access a vast catalog of music tracks. Users can explore different genres and select specific tracks to include in their playlists, enhancing the overall customization experience. The API also provides features for retrieving user activity, such as recently played tracks and user playlists.
+
+Classification of the Spotify API:
+
+The Spotify API falls under the category of CRUD REST (Create, Read, Update, Delete Representational State Transfer) as it allows users to perform basic operations on resources like playlists and tracks. It also incorporates elements of pure REST by adhering to RESTful principles, emphasizing stateless communication and resource-oriented design. 
+
+Example Client Using the Spotify API:
+
+A notable example of a client using the Spotify API is the application "Runkeeper." Runkeeper integrates with the Spotify API to enhance the workout experience for its users. The integration allows Runkeeper users to sync their Spotify playlists directly with the app, providing a seamless music experience during their workouts. This exemplifies how third-party applications can leverage the Spotify API to enhance their functionality.
+
+Distinguishing our workout playlist API from Spotify
+
+In contrast to Spotify's emphasis on user-generated playlists and general song recommendations, our Custom Workout Playlist Generator API aims to offer a highly personalized music experience. Our application considers not only playlists created by individuals but also integrates specific workout types and patterns into the playlist curation process. This distinction sets our API apart, as it goes beyond generic recommendations, providing a unique and tailored approach to enhance the workout journey for our users.
+
+
+This exploration of the Spotify API serves as a valuable reference point for our Custom Workout Playlist Generator API, informing our design choices and offering insights into industry best practices.
 
 ---
 
