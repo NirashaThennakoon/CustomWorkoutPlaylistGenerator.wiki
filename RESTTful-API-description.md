@@ -88,6 +88,7 @@ This section is important because it outlines the concepts that you will later i
 </details>
 
 ---
+![Architecture Diagram](https://github-production-user-asset-6210df.s3.amazonaws.com/24974862/302202474-603728b8-6ec4-4d0c-9302-a17d29857f2d.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20240205%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20240205T070702Z&X-Amz-Expires=300&X-Amz-Signature=02f78a3102fac7499c952d86b91a3680358ede6ba20739eb21de434eeaed567f&X-Amz-SignedHeaders=host&actor_id=24974862&key_id=0&repo_id=698860514)
 
 The Custom Workout Playlist Generator API is designed to facilitate the creation and management of personalized workout playlists for users. In this context, the main concepts revolve around users, workouts, music tracks, and genres.
 
