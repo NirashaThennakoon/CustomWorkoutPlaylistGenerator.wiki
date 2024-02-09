@@ -90,7 +90,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |user_type|String|Standard or Admin|User priviledge level|-|-| 
 |user_token|String|#token|For authentication|-|-| 
 |token_expiration|DateTime|#time|For sesson managment|-|-|
-||||||| 
+|workout_plan|Integer|0-2147483647|workout plan id|Ref|FK on workout_plan| 
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
