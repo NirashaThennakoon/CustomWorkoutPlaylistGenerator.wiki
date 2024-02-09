@@ -83,7 +83,13 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |id|integer|0-2147483647|stores user id|not null|primary key| 
-||||||| 
+|email|String|text with @ sign|email|not null|-| 
+|password|String|encriptedtext|password|not null|-|
+|height|float|0 -300|user height|0|-| 
+|weight|float|0 -300|user weight|0|-| 
+|user_type|String|Standard or Admin|User priviledge level|-|-| 
+|user_token|String|#token|For authentication|-|-| 
+|token_expiration|DateTime|#time|For sesson managment|-|-|
 ||||||| 
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
