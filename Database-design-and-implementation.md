@@ -77,8 +77,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
 **Table : User**
+Represents a user in the system with attributes such as email, password, height, weight, user type, user token, and token expiration. This model will be used for authentication and storing basic user information.
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
@@ -91,6 +91,67 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |user_token|String|#token|For authentication|-|-| 
 |token_expiration|DateTime|#time|For sesson managment|-|-|
 |workout_plan|Integer|0-2147483647|workout plan id|Ref|FK on workout_plan| 
+
+**Table : Workout**
+Represents a workout entity with attributes such as workout_name (name of the workout), duration (duration of the workout in seconds), workout_intensity (intensity level), equipment (required equipment), and workout_type (type of workout). 
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|workout_id|integer|0-2147483647|stores workout id|not null|primary key| 
+|workout_name|String|text|name of the workout|not null|-| 
+|duration|float|0 -300|time duration of workout|not null|-|
+|workout_intensity|String|slow, mild, intermediate, fast, extreme|intensity of the workout|not null|-| 
+|equipment|String|text|equipment used with workout|null|-| 
+|workout_type|String|text|type of the workout|not null|-| 
+|workout_plan_item|Integer|0-2147483647|workout plan item id|Ref|FK on workout_plan_item| 
+
+**Table : WorkoutPlanItem**
+Represents a workout within a workout plan, containing information such as a unique item ID, the associated workout plan's ID, and the linked workout's ID. Workout plan can have multiple workouts.
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|item_id|integer|0-2147483647|stores workout plan item id|not null|primary key| 
+|workout_plan_id|Integer|0-2147483647|workout plan id|Ref|FK on workout_plan| 
+|workout_id|Integer|0-2147483647|workout id|Ref|FK on workout| 
+
+**Table : WorkoutPlan**
+Represents a workout plan entity with a unique identifier (workout_plan_id), a name (plan_name), a duration in seconds (duration), and associations with a user (user_id) and a playlist (playlist_id). It has a one-to-many relationship with WorkoutPlanItem, and it establishes bidirectional relationships with User and Playlist.
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|workout_plan_id|integer|0-2147483647|stores workout plan item id|not null|primary key|
+|plan_name|String|text|name of the workout plan|not null|-|  
+|duration|float|0 -300|total duration of workout plan|not null|-|
+|user_id|Integer|0-2147483647|user id|Ref|FK on user| 
+|playlist_id|Integer|0-2147483647|playlist id|Ref|FK on playlist| 
+
+**Table : Playlist**
+The Playlist model represents a playlist which can play during workout, with attributes including a unique identifier (playlist_id) as the primary key and a duration (playlist_duration). One playlist can have mutiple songs. 
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|playlist_id|integer|0-2147483647|stores playlist id|not null|primary key|
+|playlist_duration|float|0-300|time duration of playlist|not null|-|  
+
+**Table : PlaylistItem**
+Represents a song within a playlist, with a unique item_id as the primary key. It establishes foreign key relationships with both the Song and Playlist models through song_id and playlist_id, respectively. 
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|item_id|integer|0-2147483647|stores playlist item id|not null|primary key|
+|song_id|Integer|0-2147483647|song id|Ref|FK on song| 
+|playlist_id|Integer|0-2147483647|playlist id|Ref|FK on playlist| 
+
+**Table : Song**
+The Song model represents a musical track in a database, with attributes including a unique identifier (song_id), the name of the song (song_name), the artist or performer of the song (song_artist), the genre to which the song belongs (song_genre), and the duration of the song in minutes (song_duration). Additionally, it has a one-to-many relationship with the PlaylistItem model through the playlist_item attribute, indicating that a song can be associated with multiple playlist items
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|song_id|integer|0-2147483647|stores song id|not null|primary key|
+|song_name|String|text|name of the song|not null|-| 
+|song_artist|String|text|name of the artist|not null|-| 
+|song_genre|String|text|genre of the song|not null|-| 
+|song_duration|float|0-300|time duraion of song|not null|-| 
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
