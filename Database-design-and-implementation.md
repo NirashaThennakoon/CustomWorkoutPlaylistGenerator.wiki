@@ -89,6 +89,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
 ---
+![alt text](https://github.com/Death-RAW/ML_Archi_Diagram_Creator/assets/61182412/e0ac27f0-15db-4c61-97cc-74a66276592d)
+
 
 ## Database implementation
 <details>
