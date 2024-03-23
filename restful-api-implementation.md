@@ -54,10 +54,35 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+|Resource name|Resource URL|Resource description|Supported Methods|Implemented|
+|:----|:----|:----|:----|:----|
+|User Resources|
+||||||
+|UserRegistrationResource|/user/register|This endpoint serves as the entry point for user registration within the system. Users can register by providing essential details such as email, password, height, weight, and user type. Upon successful registration, the endpoint generates an API key for the user, facilitating future authentication and authorization processes.|POST|Yes|
+|UserLoginResource|/user/login|This endpoint allows users to authenticate themselves and obtain access to the system by providing their email and password. Upon successful authentication, the endpoint returns an access token that grants the user access to protected resources within the system.|POST|Yes|
+|UserResource|/user/<int:user_id>|This endpoint provides access to user-specific data, allowing clients to retrieve and modify user information based on the provided user ID. Access to this endpoint is restricted, with only administrators having permission to perform deletions.|GET, PUT, DELETE|Yes|
+|ApiKeyUpdateResource|/user/update_api_key/<int:user_id>|This endpoint enables administrators to update the API key associated with a specific user. By invoking this endpoint, administrators can generate a new API key for the user, effectively replacing the existing one. This functionality is required for maintaining the security and integrity of the system's authentication mechanism.|PUT|Yes|
+||||||
+|Song Resources|
+||||||
+|SongResource|/song/<song_id>/|This endpoint provides access to individual songs within the system. It allows clients to retrieve information about a specific song identified by its unique song_id, admins to update the existing information of the song, or delete the song from the database.|GET, PUT, DELETE|Yes|
+|SongListResource|/song|This endpoint enables clients to interact with a list of songs. It supports retrieving a list of all songs available in the system and adding a new song to the collection.|GET, POST|Yes|
+||||||
+|Playlist Resources|
+||||||
+|PlaylistResource|/playlist/<playlist_id>|This endpoint provides access to a specific playlist within the system. Users can update the order of songs in the playlist, retrieve details of the playlist, including its duration and the list of songs it contains. Additionally, administrators have the privilege to delete the playlist altogether.|GET, PUT, DELETE|Yes|
+|CreatePlaylistResource|/playlist/|This endpoint facilitates the creation of a new playlist based on provided workout IDs. It generates a playlist name and selects songs for the playlist based on workout details such as duration and intensity. Upon successful creation, it returns the ID of the newly created playlist.|POST|Yes|
+||||||
+|Workout Resources|
+||||||
+|WorkoutResource|/workout/<workout_id>|This endpoint provides access to individual workouts within the system. Users can retrieve details of a specific workout identified by its unique ID, update its information (such as name, duration, intensity, equipment, and type). Access to these operations is restricted, with only administrators having permission to perform modifications or deletions of workouts.|GET, PUT, DELETE|Yes|
+|WorkoutsResource|/workout|This endpoint serves as a collection resource for workouts, allowing users to retrieve a list of all workouts available in the system. Users can browse through existing workouts to choose suitable options for their fitness routines, while administrators have the privilege to add new workouts to expand the collection.|GET, POST|Yes|
+||||||
+|Workout Plan Resources|
+||||||
+|WorkoutPlanResource|/workoutPlan/<workout_plan_id>|This endpoint provides access to individual workout plans within the system. Users can retrieve details of a specific workout plan identified by its unique ID, update its information (such as plan name, duration, and associated playlist), or delete the own workout plan from the system. |GET, PUT, DELETE|Yes|
+|WorkoutPlanAddingResource|/workoutPlan|This endpoint facilitates the creation of a new workout plan by users. It allows users to specify a plan name and a list of workout IDs to include in the plan. Upon receiving the input, the system generates a playlist based on the provided workouts and associates it with the newly created workout plan. It returns the ID of the created workout plan upon successful creation.|POST|Yes|
+|WorkoutPlanItemResource|/workoutPlanItem/<workout_plan_id>|This endpoint provides access to the items included in a specific workout plan. Users can retrieve the list of workout items associated with a workout plan identified by its unique ID. This resource is useful for users to view the details of workouts included in their plans.|GET|Yes|
 
 ---
 
@@ -180,7 +205,33 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+In the application, there are seven resources that use URL parameters to fetch relevant data from the database. To validate requests from the outer layer before entering to the resource, following URL validators are used here. 
+
+🔵 WorkoutConverter - "```/workout/<workout:workout>/"```
+
+This converter is responsible for workout and it will get the incoming workout ID from the request and pass through the converter to fetch the requesting workout object. If not found, it will raise the error with 404 error code.
+
+🔵 WorkoutPlanConverter - "```/workoutPlan/<workoutPlan:workoutPlan>```"
+
+This converter is responsible for workout plans and it will get the incoming workout plan ID from the request and pass through the converter to identify the availability of the requesting workout plan. If not found, it will raise the error with 404 error code.
+
+🔵 WorkoutPlanItemResource - "```/workoutPlanItem/<workout_plan_id>```"
+
+Since this resource only uses the fetch request inside one GET request, we did not integrate the URL validator explicitly for this resource.
+
+
+🔵 SongConverter - “```/song/<song:song>/```”
+
+This converter is responsible for individual songs and it will get the incoming song ID from the request and pass through the SongConverter to identify the availability of the requesting song. If not found, it will raise the error with 404 error code.
+
+🔵 PlaylistConverter - “```/playlist/<playlist:playlist>/```”
+
+This converter is responsible for playlists and it will get the incoming playlist ID from the request and pass through the PlaylistConverter to identify the availability of the requesting playlist. If not found, it will raise the error with 404 error code.
+
+🔵 UserConverter - “```/user/<user:user>”, “/user/update_api_key/<user:user>```”
+
+Both of these resources use the same user converter that is responsible for users and it will get the incoming user ID from the request and pass through the UserConverter to identify the availability of the requesting user. If not found, it will raise the error with 404 error code.
+
 
 ---
 
@@ -197,7 +248,47 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+#### User Schema Validation:
+The validation was added for all incoming data including "email", "password", "height", "weight", "user_type", and follows are the strict data types for those:
+
+- email: string
+- password: string
+- height: number
+- weight: number
+- user_type: string
+
+When a user logs in, their details will be validated by generating a copy of the schema within the user resource with fewer properties and validation will only be performed on the "email: string" and "password: string" fields.
+
+#### Workout Schema Validation:
+The validation was added for all incoming data including "workout_name", "duration", "workout_intensity", "equipment", "workout_type", and follows are the strict data types for those:
+
+- workout_name: string
+- duration: number
+- workout_intensity: string
+- equipment: string
+- workout_type: string
+
+#### WorkoutPlan Schema Validation:
+The validation was added for all incoming data including "plan_name", "duration", and follows are the strict data types for those:
+
+- plan_name: string
+- duration: number
+
+#### Playlist Schema Validation:
+The validation was added for all incoming data including "playlist_name", "playlist_duration", and follows are the strict data types for those:
+
+- playlist_name: string
+- playlist_duration: number
+
+#### Song Schema Validation:
+The validation was added for all incoming data including "song_name", "song_artist", "song_genre", "song_duration", and follows are the strict data types for those:
+
+- song_name: string
+- song_artist: string
+- song_genre: string
+- song_duration: number
+
+
 
 ---
 
@@ -214,7 +305,30 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+🔷Get /api/song/<song_id>/: SongResource - To retrieve details of a single song.
+Caching the details of a single song by its ID is beneficial, as song details typically remain static over short periods. By caching this endpoint, we reduce the need for repetitive database queries, enhancing response times. To prevent data from becoming outdated, the post, update, and delete functions include code to clear the cache manually. Additionally, an expiry time of 1 minute is set due to the above mentioned static nature.
+
+🔷Get /api/song/: SongListResource - To retrieve a list of all songs.
+This resource exposes all songs and is intended for use in the application when creating workout plans and selecting songs from a fetched list. Due to the static nature of songs over time, this cache will also expire after 1 minute. However, to maintain an updated cache, the current cache will be cleared with post, put, and delete methods.
+
+🔷Get /api/playlist/<playlist_id>/: PlaylistResource - To retrieve a playlist by ID.
+This endpoint exposes and caches individual playlists by ID, also with a 1-minute cache expiry time. Similar to SongResources, manual cache clearance will occur with post, put, and delete functions related to playlists to ensure the cache's updated status.
+
+🔷Get  /api/user/<int:user_id> : UserResource - To retrieve user details by ID
+This resource is used to fetch and cache user details by the user’s ID, with caching enabled for this endpoint. Manual cache clearance of this resource occurs only when a user record is updated or deleted. The cache expiry time is also set to 1 minute for this resource.
+
+🔷Get /api/workout/<workout_id>/ : WorkoutResource - To retrieve a workout by ID
+This resource is used to retrieve individual workouts by ID and cache them. Due to their infrequent changes, the expiry time is set to 1 minute, and the cache will be manually cleared with workout creation, update, or deletion functions.
+
+🔷Get /api/workout/ : WorkoutsResource - To retrieve a list of all workouts
+When creating a workout plan, this endpoint is used to fetch data and list all workouts, caching the data in the process. This resource also has a cache expiry time of 1 minute, and manual cache clearance will occur with individual workout update, creation, or deletion functions.
+
+🔷Get /api/workoutPlan/<workout_plan_id>/ : WorkoutPlanResource - To retrieve a workout plan by ID
+This resource is used to retrieve a workout plan using the respective ID and cache it. Similar to other resources, it has a 1-minute expiry time, and manual cache clearance will occur with workout plan update and delete functionalities.
+
+🔷Get /api/workoutPlanItem/<workout_plan_id> WorkoutPlanItemResource - To retrieve all workouts for a plan 
+This endpoint is used to list all individual workouts included in a workout plan and cache that data. It also has a 1-minute expiry time, and manual cache clearance will occur with workout plan post, update, and delete functionalities.
+
 
 ---
 
@@ -232,6 +346,85 @@ Explain your authentication scheme here. Describe the authentication requirement
 ---
 
 :pencil2: *Write your text here*
+
+| 🔶**Workout Resource (/workout/<workout_id>)**        |                                                   |
+|-----------------------------------------------------|---------------------------------------------------|
+| **Requirement**                                     | Only administrators should be able to access, modify, or delete workout information.  |
+| **Authorization**                                   | Check if the user associated with the API key has admin privileges. If not, deny access. |
+| **Reasoning**                                       | Workout information may contain sensitive data or require administrative privileges for modification or deletion. |
+
+| 🔶**Workouts Resource (/workout)**                   |                                                   |
+|-----------------------------------------------------|---------------------------------------------------|
+| **Requirement**                                    | Any authenticated user should be able to access a list of workouts. |
+| **Authorization**                                  | No specific authorization requirement; accessible to all authenticated users. |
+| **Reasoning**                                      | Workouts are typically publicly available and do not require special privileges to access. |
+
+| 🔶**Workout Plan Resource (/workoutPlan/<workout_plan_id>)** |                                               |
+|-----------------------------------------------------|-----------------------------------------------|
+| **Requirement**                                            | Only administrators should be able to access, modify, or delete workout plan information. |
+| **Authorization**                                          | Same as the Workout Resource. |
+| **Reasoning**                                              | Workout plans may contain personalized or sensitive information and require administrative privileges for modification or deletion. |
+
+| 🔶**Workout Plan Adding Resource (/workoutPlan)**      |                                                   |
+|-----------------------------------------------------|---------------------------------------------------|
+| **Requirement**                                      | Only administrators should be able to create workout plans. |
+| **Authorization**                                    | Same as the Workout Resource. |
+| **Reasoning**                                        | Creating workout plans involves creating playlists and associating workouts, which should be restricted to administrators. |
+
+| 🔶**Workout Plan Item Resource (/workoutPlanItem/<workout_plan_id>)** |                                           |
+|-----------------------------------------------------|-------------------------------------------|
+| **Requirement**                                                     | Any authenticated user should be able to access a list of workout plan items. |
+| **Authorization**                                                   | No specific authorization requirement; accessible to all authenticated users. |
+| **Reasoning**                                                       | Similar to Workouts Resource, workout plan items may be publicly accessible. |
+
+| 🔶**Songs Resource (/song/<song_id> and /song/)**     |                                                   |
+|-----------------------------------------------------|---------------------------------------------------|
+| **Read Access (GET) Requirement**                  | Songs should be accessible to all authenticated users. |
+| **Read Access (GET) Authorization**                | No specific authorization required; accessible to all authenticated users. |
+| **Read Access (GET) Reasoning**                    | Songs are typically publicly available and do not contain sensitive information. |
+| **Write Access (PUT, DELETE) Requirement**         | Modification or deletion of songs should be restricted to administrators. |
+| **Write Access (PUT, DELETE) Authorization**       | Check if the user associated with the API key has admin privileges. If not, deny access. |
+| **Write Access (PUT, DELETE) Reasoning**           | Song modification or deletion may affect the overall content of the application and should be restricted to authorized personnel. |
+| **Creation (POST) Requirement**                    | Song creation should be restricted to administrators. |
+| **Creation (POST) Authorization**                  | Same as write access; restricted to admin users. |
+| **Creation (POST) Reasoning**                      | Adding new songs may require access to sensitive data or resources and should be limited to authorized users. |
+
+| 🔶**Playlists Resource (/playlist/<playlist_id> and /playlist/)** |                                           |
+|-----------------------------------------------------|-------------------------------------------|
+| **Read Access (GET) Requirement**                               | Playlists should be accessible to all authenticated users. |
+| **Read Access (GET) Authorization**                             | No specific authorization required; accessible to all authenticated users. |
+| **Read Access (GET) Reasoning**                                 | Playlists are often publicly available and do not typically contain sensitive information. |
+| **Write Access (PUT, DELETE) Requirement**                      | Modification or deletion of playlists should be restricted to administrators. |
+| **Write Access (PUT, DELETE) Authorization**                    | Check if the user associated with the API key has admin privileges. If not, deny access. |
+| **Write Access (PUT, DELETE) Reasoning**                        | Changing or removing playlists may impact user experience or content organization and should be restricted to authorized personnel. |
+| **Creation (POST) Requirement**                                 | Playlist creation should be restricted to administrators. |
+| **Creation (POST) Authorization**                               | Same as write access; restricted to admin users. |
+| **Creation (POST) Reasoning**                                   | Creating playlists involves managing content and resources, which should be limited to authorized users. |
+
+| 🔶**Users Resource (/user/<user_id>)**  |                                           |
+|-----------------------------------------------------|-------------------------------------------|
+| **Read Access (GET) Requirement**      | User information should be accessible to authenticated users. |
+| **Read Access (GET) Authorization**    | No specific authorization required; accessible to all authenticated users. |
+| **Read Access (GET) Reasoning**        | User information may be necessary for various parts of the application and should be available to authenticated users. |
+| **Write Access (PUT, DELETE) Requirement** | Modification or deletion of user information should be restricted to administrators. |
+| **Write Access (PUT, DELETE) Authorization** | Check if the user associated with the API key has admin privileges. If not, deny access. |
+| **Write Access (PUT, DELETE) Reasoning** | User data management should be restricted to authorized personnel to maintain data integrity and security. |
+
+| 🔶**API Key Update Resource (/user/update_api_key/<user_id>)** |                                           |
+|-----------------------------------------------------|-------------------------------------------|
+| **Update Access (PUT) Requirement**                          | Updating API keys should be restricted to administrators. |
+| **Update Access (PUT) Authorization**                        | Check if the user associated with the API key has admin privileges. If not, deny access. |
+| **Update Access (PUT) Reasoning**                            | API key management is critical for application security and should be limited to authorized personnel to prevent misuse or unauthorized access. |
+
+| 🔶**Additional Information**                                    |                                           |
+|-----------------------------------------------------|-------------------------------------------|
+| **Admin API Keys**                                            | Generated during user registration for administrators or manually by the system administrator. Admin API keys should be securely distributed to authorized administrators through a secure channel (e.g., email, secure messaging). |
+| **User API Keys**                                             | Generated during user registration for regular users. Users should be provided their API keys securely upon successful registration, typically through a secure login process or email communication. |
+| **API Key Revocation and Renewal**                            | Implement functionality to revoke and renew API keys as needed. Admins should be able to revoke API keys for security reasons, and users should have the ability to request new keys if needed (e.g., if the key is compromised). |
+| **API Key Management Interface**                              | Provide an interface for administrators to manage API keys. This interface should be accessible only to authorized administrators and should follow security best practices to prevent unauthorized access. |
+
+
+
 
 ---
 
