@@ -53,7 +53,9 @@ A list of all resourcess. Each resource should include its URL, a short descript
 ---
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
-| **Resource name**        | **Resource URL** | **Resource description**                                                                                                                                                                                                                                                                                                                 | **Supported Methods** | **Implemented** |
+
+
+| **Resource name**        | **Resource URL** | <div style="width:600px">Resource description</div>| **Supported Methods** | **Implemented** |
 | ------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | --------------- |
 | UserRegistrationResource | /user/register   | This endpoint serves as the entry point for user registration within the system. Users can register by providing essential details such as email, password, height, weight, and user type. Upon successful registration, the endpoint generates an API key for the user, facilitating future authentication and authorization processes. | POST                  | YES             |
 | UserLoginResource        | /user/login      | This endpoint allows users to authenticate themselves and obtain access to the system by providing their email and password. Upon successful authentication, the endpoint returns an access token that grants the user access to protected resources within the system.                                                                  | POST                  | YES             |
@@ -291,7 +293,9 @@ The validation was added for all incoming data including "song_name", "song_arti
 - song_genre: string
 - song_duration: number
 
-
+| <div style="width:600px">property</div> | description                           |
+| --------------------------------------- | ------------------------------------- |
+| `border-bottom-right-radius`            |  the shape of the bottom-riDefinesght |
 
 ---
 
