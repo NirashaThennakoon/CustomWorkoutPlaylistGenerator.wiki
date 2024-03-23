@@ -347,62 +347,62 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 :pencil2: *Write your text here*
 
-| 🔶**Workout Resource (/workout/<workout_id>)**        |                                                   |
-|-----------------------------------------------------|---------------------------------------------------|
-| **Requirement**                                     | Only administrators should be able to access, modify, or delete workout information.  |
-| **Authorization**                                   | Check if the user associated with the API key has admin privileges. If not, deny access. |
-| **Reasoning**                                       | Workout information may contain sensitive data or require administrative privileges for modification or deletion. |
+| 🔶**Workout Resource (/workout/<workout_id>)** | |
+|-----------------------------------------------|-----------------------------------------------|
+| **Requirement**                               | Only administrators should be able to access, modify, or delete workout information. |
+| **Authorization**                             | Check if the user associated with the API key has admin privileges. If not, deny access. |
+| **Reasoning**                                 | Workout information may contain sensitive data or require administrative privileges for modification or deletion. |
 
-| 🔶**Workouts Resource (/workout)**                   |                                                   |
-|-----------------------------------------------------|---------------------------------------------------|
-| **Requirement**                                    | Any authenticated user should be able to access a list of workouts. |
-| **Authorization**                                  | No specific authorization requirement; accessible to all authenticated users. |
-| **Reasoning**                                      | Workouts are typically publicly available and do not require special privileges to access. |
+| 🔶**Workouts Resource (/workout)** | |
+|-----------------------------------|-----------------------------------|
+| **Requirement**                   | Any authenticated user should be able to access a list of workouts. |
+| **Authorization**                 | No specific authorization requirement; accessible to all authenticated users. |
+| **Reasoning**                     | Workouts are typically publicly available and do not require special privileges to access. |
 
-| 🔶**Workout Plan Resource (/workoutPlan/<workout_plan_id>)** |                                               |
-|-----------------------------------------------------|-----------------------------------------------|
-| **Requirement**                                            | Only administrators should be able to access, modify, or delete workout plan information. |
-| **Authorization**                                          | Same as the Workout Resource. |
-| **Reasoning**                                              | Workout plans may contain personalized or sensitive information and require administrative privileges for modification or deletion. |
+| 🔶**Workout Plan Resource (/workoutPlan/<workout_plan_id>)** | |
+|--------------------------------------------------------------|----------------------------------------------|
+| **Requirement**                                              | Only administrators should be able to access, modify, or delete workout plan information. |
+| **Authorization**                                            | Same as the Workout Resource. |
+| **Reasoning**                                                | Workout plans may contain personalized or sensitive information and require administrative privileges for modification or deletion. |
 
-| 🔶**Workout Plan Adding Resource (/workoutPlan)**      |                                                   |
-|-----------------------------------------------------|---------------------------------------------------|
-| **Requirement**                                      | Only administrators should be able to create workout plans. |
-| **Authorization**                                    | Same as the Workout Resource. |
-| **Reasoning**                                        | Creating workout plans involves creating playlists and associating workouts, which should be restricted to administrators. |
+| 🔶**Workout Plan Adding Resource (/workoutPlan)** | |
+|--------------------------------------------------|----------------------------------------------|
+| **Requirement**                                  | Only administrators should be able to create workout plans. |
+| **Authorization**                                | Same as the Workout Resource. |
+| **Reasoning**                                    | Creating workout plans involves creating playlists and associating workouts, which should be restricted to administrators. |
 
-| 🔶**Workout Plan Item Resource (/workoutPlanItem/<workout_plan_id>)** |                                           |
-|-----------------------------------------------------|-------------------------------------------|
-| **Requirement**                                                     | Any authenticated user should be able to access a list of workout plan items. |
-| **Authorization**                                                   | No specific authorization requirement; accessible to all authenticated users. |
-| **Reasoning**                                                       | Similar to Workouts Resource, workout plan items may be publicly accessible. |
+| 🔶**Workout Plan Item Resource (/workoutPlanItem/<workout_plan_id>)** | |
+|-----------------------------------------------------------------------|---------------------------------------------|
+| **Requirement**                                                       | Any authenticated user should be able to access a list of workout plan items. |
+| **Authorization**                                                     | No specific authorization requirement; accessible to all authenticated users. |
+| **Reasoning**                                                         | Similar to Workouts Resource, workout plan items may be publicly accessible. |
 
-| 🔶**Songs Resource (/song/<song_id> and /song/)**     |                                                   |
-|-----------------------------------------------------|---------------------------------------------------|
-| **Read Access (GET) Requirement**                  | Songs should be accessible to all authenticated users. |
-| **Read Access (GET) Authorization**                | No specific authorization required; accessible to all authenticated users. |
-| **Read Access (GET) Reasoning**                    | Songs are typically publicly available and do not contain sensitive information. |
-| **Write Access (PUT, DELETE) Requirement**         | Modification or deletion of songs should be restricted to administrators. |
-| **Write Access (PUT, DELETE) Authorization**       | Check if the user associated with the API key has admin privileges. If not, deny access. |
-| **Write Access (PUT, DELETE) Reasoning**           | Song modification or deletion may affect the overall content of the application and should be restricted to authorized personnel. |
-| **Creation (POST) Requirement**                    | Song creation should be restricted to administrators. |
-| **Creation (POST) Authorization**                  | Same as write access; restricted to admin users. |
-| **Creation (POST) Reasoning**                      | Adding new songs may require access to sensitive data or resources and should be limited to authorized users. |
+| 🔶**Songs Resource (/song/<song_id> and /song/)** | |
+|--------------------------------------------------|----------------------------------------------|
+| **Read Access (GET) Requirement**                | Songs should be accessible to all authenticated users. |
+| **Read Access (GET) Authorization**              | No specific authorization required; accessible to all authenticated users. |
+| **Read Access (GET) Reasoning**                  | Songs are typically publicly available and do not contain sensitive information. |
+| **Write Access (PUT, DELETE) Requirement**       | Modification or deletion of songs should be restricted to administrators. |
+| **Write Access (PUT, DELETE) Authorization**     | Check if the user associated with the API key has admin privileges. If not, deny access. |
+| **Write Access (PUT, DELETE) Reasoning**         | Song modification or deletion may affect the overall content of the application and should be restricted to authorized personnel. |
+| **Creation (POST) Requirement**                  | Song creation should be restricted to administrators. |
+| **Creation (POST) Authorization**                | Same as write access; restricted to admin users. |
+| **Creation (POST) Reasoning**                    | Adding new songs may require access to sensitive data or resources and should be limited to authorized users. |
 
-| 🔶**Playlists Resource (/playlist/<playlist_id> and /playlist/)** |                                           |
-|-----------------------------------------------------|-------------------------------------------|
-| **Read Access (GET) Requirement**                               | Playlists should be accessible to all authenticated users. |
-| **Read Access (GET) Authorization**                             | No specific authorization required; accessible to all authenticated users. |
-| **Read Access (GET) Reasoning**                                 | Playlists are often publicly available and do not typically contain sensitive information. |
-| **Write Access (PUT, DELETE) Requirement**                      | Modification or deletion of playlists should be restricted to administrators. |
-| **Write Access (PUT, DELETE) Authorization**                    | Check if the user associated with the API key has admin privileges. If not, deny access. |
-| **Write Access (PUT, DELETE) Reasoning**                        | Changing or removing playlists may impact user experience or content organization and should be restricted to authorized personnel. |
-| **Creation (POST) Requirement**                                 | Playlist creation should be restricted to administrators. |
-| **Creation (POST) Authorization**                               | Same as write access; restricted to admin users. |
-| **Creation (POST) Reasoning**                                   | Creating playlists involves managing content and resources, which should be limited to authorized users. |
+| 🔶**Playlists Resource (/playlist/<playlist_id> and /playlist/)** | |
+|-------------------------------------------------------------------|-----------------------------------------------|
+| **Read Access (GET) Requirement**                                 | Playlists should be accessible to all authenticated users. |
+| **Read Access (GET) Authorization**                               | No specific authorization required; accessible to all authenticated users. |
+| **Read Access (GET) Reasoning**                                   | Playlists are often publicly available and do not typically contain sensitive information. |
+| **Write Access (PUT, DELETE) Requirement**                        | Modification or deletion of playlists should be restricted to administrators. |
+| **Write Access (PUT, DELETE) Authorization**                      | Check if the user associated with the API key has admin privileges. If not, deny access. |
+| **Write Access (PUT, DELETE) Reasoning**                          | Changing or removing playlists may impact user experience or content organization and should be restricted to authorized personnel. |
+| **Creation (POST) Requirement**                                   | Playlist creation should be restricted to administrators. |
+| **Creation (POST) Authorization**                                 | Same as write access; restricted to admin users. |
+| **Creation (POST) Reasoning**                                     | Creating playlists involves managing content and resources, which should be limited to authorized users. |
 
-| 🔶**Users Resource (/user/<user_id>)**  |                                           |
-|-----------------------------------------------------|-------------------------------------------|
+| 🔶**Users Resource (/user/<user_id>)** | |
+|----------------------------------------|--------------------------------------|
 | **Read Access (GET) Requirement**      | User information should be accessible to authenticated users. |
 | **Read Access (GET) Authorization**    | No specific authorization required; accessible to all authenticated users. |
 | **Read Access (GET) Reasoning**        | User information may be necessary for various parts of the application and should be available to authenticated users. |
@@ -410,18 +410,18 @@ Explain your authentication scheme here. Describe the authentication requirement
 | **Write Access (PUT, DELETE) Authorization** | Check if the user associated with the API key has admin privileges. If not, deny access. |
 | **Write Access (PUT, DELETE) Reasoning** | User data management should be restricted to authorized personnel to maintain data integrity and security. |
 
-| 🔶**API Key Update Resource (/user/update_api_key/<user_id>)** |                                           |
-|-----------------------------------------------------|-------------------------------------------|
-| **Update Access (PUT) Requirement**                          | Updating API keys should be restricted to administrators. |
-| **Update Access (PUT) Authorization**                        | Check if the user associated with the API key has admin privileges. If not, deny access. |
-| **Update Access (PUT) Reasoning**                            | API key management is critical for application security and should be limited to authorized personnel to prevent misuse or unauthorized access. |
+| 🔶**API Key Update Resource (/user/update_api_key/<user_id>)** | |
+|----------------------------------------------------------------|--------------------------------------------|
+| **Update Access (PUT) Requirement**                            | Updating API keys should be restricted to administrators. |
+| **Update Access (PUT) Authorization**                          | Check if the user associated with the API key has admin privileges. If not, deny access. |
+| **Update Access (PUT) Reasoning**                              | API key management is critical for application security and should be limited to authorized personnel to prevent misuse or unauthorized access. |
 
-| 🔶**Additional Information**                                    |                                           |
-|-----------------------------------------------------|-------------------------------------------|
-| **Admin API Keys**                                            | Generated during user registration for administrators or manually by the system administrator. Admin API keys should be securely distributed to authorized administrators through a secure channel (e.g., email, secure messaging). |
-| **User API Keys**                                             | Generated during user registration for regular users. Users should be provided their API keys securely upon successful registration, typically through a secure login process or email communication. |
-| **API Key Revocation and Renewal**                            | Implement functionality to revoke and renew API keys as needed. Admins should be able to revoke API keys for security reasons, and users should have the ability to request new keys if needed (e.g., if the key is compromised). |
-| **API Key Management Interface**                              | Provide an interface for administrators to manage API keys. This interface should be accessible only to authorized administrators and should follow security best practices to prevent unauthorized access. |
+| 🔶**Additional Information** | |
+|------------------------------|--------------------------------------|
+| **Admin API Keys**           | Generated during user registration for administrators or manually by the system administrator. Admin API keys should be securely distributed to authorized administrators through a secure channel (e.g., email, secure messaging). |
+| **User API Keys**            | Generated during user registration for regular users. Users should be provided their API keys securely upon successful registration, typically through a secure login process or email communication. |
+| **API Key Revocation and Renewal** | Implement functionality to revoke and renew API keys as needed. Admins should be able to revoke API keys for security reasons, and users should have the ability to request new keys if needed (e.g., if the key is compromised). |
+| **API Key Management Interface** | Provide an interface for administrators to manage API keys. This interface should be accessible only to authorized administrators and should follow security best practices to prevent unauthorized access. |
 
 
 
