@@ -53,7 +53,111 @@ A list of all resourcess. Each resource should include its URL, a short descript
 ---
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
-| Resource Name| Resource URL| Resource Description | Supported Methods | Implemented |
+
+<style>
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table, th, td {
+  border: 1px solid black;
+}
+
+th, td {
+  padding: 8px;
+  text-align: left;
+}
+</style>
+
+<table>
+  <tr>
+    <th>Resource Name</th>
+    <th>Resource Description</th>
+    <th>Supported Methods</th>
+    <th>Implemented</th>
+  </tr>
+  <tr>
+    <td>UserRegistrationResource</td>
+    <td>This endpoint serves as the entry point for user registration within the system. Users can register by providing essential details such as email, password, height, weight, and user type. Upon successful registration, the endpoint generates an API key for the user, facilitating future authentication and authorization processes.</td>
+    <td>POST</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>UserLoginResource</td>
+    <td>This endpoint allows users to authenticate themselves and obtain access to the system by providing their email and password. Upon successful authentication, the endpoint returns an access token that grants the user access to protected resources within the system.</td>
+    <td>POST</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>UserResource</td>
+    <td>This endpoint provides access to user-specific data, allowing clients to retrieve and modify user information based on the provided user ID. Access to this endpoint is restricted, with only administrators having permission to perform deletions.</td>
+    <td>GET, PUT, DELETE</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>ApiKeyUpdateResource</td>
+    <td>This endpoint enables administrators to update the API key associated with a specific user. By invoking this endpoint, administrators can generate a new API key for the user, effectively replacing the existing one. This functionality is required for maintaining the security and integrity of the system's authentication mechanism.</td>
+    <td>PUT</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>SongResource</td>
+    <td>This endpoint provides access to individual songs within the system. It allows clients to retrieve information about a specific song identified by its unique song_id, admins to update the existing information of the song, or delete the song from the database.</td>
+    <td>GET, PUT, DELETE</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>SongListResource</td>
+    <td>This endpoint enables clients to interact with a list of songs. It supports retrieving a list of all songs available in the system and adding a new song to the collection.</td>
+    <td>GET, POST</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>PlaylistResource</td>
+    <td>This endpoint provides access to a specific playlist within the system. Users can update the order of songs in the playlist, retrieve details of the playlist, including its duration and the list of songs it contains. Additionally, administrators have the privilege to delete the playlist altogether.</td>
+    <td>GET, PUT, DELETE</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>CreatePlaylistResource</td>
+    <td>This endpoint facilitates the creation of a new playlist based on provided workout IDs. It generates a playlist name and selects songs for the playlist based on workout details such as duration and intensity. Upon successful creation, it returns the ID of the newly created playlist.</td>
+    <td>POST</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>WorkoutResource</td>
+    <td>This endpoint provides access to individual workouts within the system. Users can retrieve details of a specific workout identified by its unique ID, update its information (such as name, duration, intensity, equipment, and type). Access to these operations is restricted, with only administrators having permission to perform modifications or deletions of workouts.</td>
+    <td>GET, PUT, DELETE</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>WorkoutsResource</td>
+    <td>This endpoint serves as a collection resource for workouts, allowing users to retrieve a list of all workouts available in the system. Users can browse through existing workouts to choose suitable options for their fitness routines, while administrators have the privilege to add new workouts to expand the collection.</td>
+    <td>GET, POST</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>WorkoutPlanResource</td>
+    <td>This endpoint provides access to individual workout plans within the system. Users can retrieve details of a specific workout plan identified by its unique ID, update its information (such as plan name, duration, and associated playlist), or delete their own workout plan from the system.</td>
+    <td>GET, PUT, DELETE</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>WorkoutPlanAddingResource</td>
+    <td>This endpoint facilitates the creation of a new workout plan by users. It allows users to specify a plan name and a list of workout IDs to include in the plan. Upon receiving the input, the system generates a playlist based on the provided workouts and associates it with the newly created workout plan. It returns the ID of the created workout plan upon successful creation.</td>
+    <td>POST</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>WorkoutPlanItemResource</td>
+    <td>This endpoint provides access to the items included in a specific workout plan. Users can retrieve the list of workout items associated with a workout plan identified by its unique ID. This resource is useful for users to view the details of workouts included in their plans.</td>
+    <td>GET</td>
+    <td>Yes</td>
+  </tr>
+</table>
+
+<!-- | Resource Name| Resource URL| Resource Description | Supported Methods | Implemented |
 |-|-|---|-|-|
 | UserRegistrationResource  | /user/register| This endpoint serves as the entry point for user registration within the system. Users can register by providing essential details such as email, password, height, weight, and user type. Upon successful registration, the endpoint generates an API key for the user, facilitating future authentication and authorization processes. | POST| Yes| 
 | UserLoginResource | /user/login | This endpoint allows users to authenticate themselves and obtain access to the system by providing their email and password. Upon successful authentication, the endpoint returns an access token that grants the user access to protected resources within the system.| POST| Yes|
@@ -67,7 +171,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | WorkoutsResource| /workout| This endpoint serves as a collection resource for workouts, allowing users to retrieve a list of all workouts available in the system. Users can browse through existing workouts to choose suitable options for their fitness routines, while administrators have the privilege to add new workouts to expand the collection.| GET, POST| Yes|
 | WorkoutPlanResource |/workoutPlan/<workout_plan_id> |This endpoint provides access to individual workout plans within the system. Users can retrieve details of a specific workout plan identified by its unique ID, update its information (such as plan name, duration, and associated playlist), or delete their own workout plan from the system.|GET, PUT, DELETE| Yes|
 | WorkoutPlanAddingResource |/workoutPlan| This endpoint facilitates the creation of a new workout plan by users. It allows users to specify a plan name and a list of workout IDs to include in the plan. Upon receiving the input, the system generates a playlist based on the provided workouts and associates it with the newly created workout plan. It returns the ID of the created workout plan upon successful creation. |POST|Yes|
-|WorkoutPlanItemResource| /workoutPlanItem/<workout_plan_id> | This endpoint provides access to the items included in a specific workout plan. Users can retrieve the list of workout items associated with a workout plan identified by its unique ID. This resource is useful for users to view the details of workouts included in their plans.|GET|Yes|
+|WorkoutPlanItemResource| /workoutPlanItem/<workout_plan_id> | This endpoint provides access to the items included in a specific workout plan. Users can retrieve the list of workout items associated with a workout plan identified by its unique ID. This resource is useful for users to view the details of workouts included in their plans.|GET|Yes| -->
 
 ![qq](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/93178af8-51b6-4b5b-9c7a-c927c4f86c56)
 ![444](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/da04caa8-b4b9-4354-85f0-f8e3e12442e1)
