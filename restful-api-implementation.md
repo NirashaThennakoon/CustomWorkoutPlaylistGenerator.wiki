@@ -53,8 +53,11 @@ A list of all resourcess. Each resource should include its URL, a short descript
 ---
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
-
-<!-- |Resource name|Resource URL|Resource description|Supported Methods|Implemented|
+| **Resource name**        | **Resource URL** | **Resource description**                                                                                                                                                                                                                                                                                                                 | **Supported Methods** | **Implemented** |
+| ------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | --------------- |
+| UserRegistrationResource | /user/register   | This endpoint serves as the entry point for user registration within the system. Users can register by providing essential details such as email, password, height, weight, and user type. Upon successful registration, the endpoint generates an API key for the user, facilitating future authentication and authorization processes. | POST                  | YES             |
+| UserLoginResource        | /user/login      | This endpoint allows users to authenticate themselves and obtain access to the system by providing their email and password. Upon successful authentication, the endpoint returns an access token that grants the user access to protected resources within the system.                                                                  | POST                  | YES             |
+|Resource name|Resource URL|Resource description|Supported Methods|Implemented|
 |:----|:----|:----|:----|:----|
 |User Resources|
 ||||||
@@ -82,27 +85,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 ||||||
 |WorkoutPlanResource|/workoutPlan/<workout_plan_id>|This endpoint provides access to individual workout plans within the system. Users can retrieve details of a specific workout plan identified by its unique ID, update its information (such as plan name, duration, and associated playlist), or delete the own workout plan from the system. |GET, PUT, DELETE|Yes|
 |WorkoutPlanAddingResource|/workoutPlan|This endpoint facilitates the creation of a new workout plan by users. It allows users to specify a plan name and a list of workout IDs to include in the plan. Upon receiving the input, the system generates a playlist based on the provided workouts and associates it with the newly created workout plan. It returns the ID of the created workout plan upon successful creation.|POST|Yes|
-|WorkoutPlanItemResource|/workoutPlanItem/<workout_plan_id>|This endpoint provides access to the items included in a specific workout plan. Users can retrieve the list of workout items associated with a workout plan identified by its unique ID. This resource is useful for users to view the details of workouts included in their plans.|GET|Yes| -->
-| Resource name          | Resource URL                  | Resource description                                                                                            | Supported Methods | Implemented |
-|------------------------|-------------------------------|---------------------------------------------------------------------------------------------------------------|-------------------|-------------|
-| User Resources         |                               |                                                                                                               |                   |             |
-| UserRegistrationResource | /user/register               | Entry point for user registration. Users provide essential details (email, password, height, weight, user type). Generates an API key upon successful registration. | POST              | Yes         |
-| UserLoginResource      | /user/login                  | Allows users to authenticate by providing email and password. Returns an access token upon successful authentication. | POST              | Yes         |
-| UserResource           | /user/<int:user_id>          | Provides access to user-specific data. Allows retrieval and modification based on user ID. Admins can perform deletions. | GET, PUT, DELETE | Yes         |
-| ApiKeyUpdateResource   | /user/update_api_key/<int:user_id> | Enables admins to update the API key for a user, enhancing security.                                          | PUT               | Yes         |
-| Song Resources         |                               |                                                                                                               |                   |             |
-| SongResource           | /song/<song_id>/             | Provides access to individual songs. Allows retrieval, update, or deletion based on song ID.                  | GET, PUT, DELETE | Yes         |
-| SongListResource       | /song                         | Enables interaction with a list of songs. Supports retrieval of all songs and addition of new songs.          | GET, POST         | Yes         |
-| Playlist Resources     |                               |                                                                                                               |                   |             |
-| PlaylistResource       | /playlist/<playlist_id>      | Provides access to specific playlists. Allows updating song order, retrieval of details, and deletion (admin only). | GET, PUT, DELETE | Yes         |
-| CreatePlaylistResource | /playlist/                   | Facilitates creation of a new playlist based on workout IDs. Returns ID of newly created playlist.            | POST              | Yes         |
-| Workout Resources      |                               |                                                                                                               |                   |             |
-| WorkoutResource        | /workout/<workout_id>        | Provides access to individual workouts. Allows retrieval, update, or deletion based on workout ID.            | GET, PUT, DELETE | Yes         |
-| WorkoutsResource       | /workout                      | Collection resource for workouts. Allows retrieval of all workouts and addition of new ones.                   | GET, POST         | Yes         |
-| Workout Plan Resources |                               |                                                                                                               |                   |             |
-| WorkoutPlanResource    | /workoutPlan/<workout_plan_id> | Provides access to individual workout plans. Allows retrieval, update, or deletion based on plan ID.          | GET, PUT, DELETE | Yes         |
-| WorkoutPlanAddingResource | /workoutPlan             | Facilitates creation of a new workout plan. Generates playlist based on provided workouts. Returns ID of created plan. | POST              | Yes         |
-| WorkoutPlanItemResource | /workoutPlanItem/<workout_plan_id> | Provides access to items in a specific workout plan. Allows retrieval of associated workout items.         | GET               | Yes         |
+|WorkoutPlanItemResource|/workoutPlanItem/<workout_plan_id>|This endpoint provides access to the items included in a specific workout plan. Users can retrieve the list of workout items associated with a workout plan identified by its unique ID. This resource is useful for users to view the details of workouts included in their plans.|GET|Yes|
 
 ---
 
