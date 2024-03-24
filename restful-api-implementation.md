@@ -175,9 +175,6 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 </details>
 
 ---
-
-## Rest Cofere
-
 📒 **Addressability:**
 
 Each resource has a unique URL, allowing clients to access them individually:
