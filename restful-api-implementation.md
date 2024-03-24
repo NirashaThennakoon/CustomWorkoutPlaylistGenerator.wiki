@@ -74,10 +74,17 @@ th, td {
 <table>
   <tr>
     <th>Resource Name</th>
-    <th width="50%">Resource Description</th>
+    <th width="80%">Resource Description</th>
     <th>Resource URL</th>
     <th>Supported Methods</th>
     <th>Implemented</th>
+  </tr>
+  <tr>
+    <td>UserRegistrationResource</td>
+    <td>ted : f efe  ef /ef efe egef eg geg egge g egegegeg /geg egegegegegeeg</td>
+    <td>/user/register</td>
+    <td>POST</td>
+    <td>Yes</td>
   </tr>
   <tr>
     <td>UserRegistrationResource</td>
