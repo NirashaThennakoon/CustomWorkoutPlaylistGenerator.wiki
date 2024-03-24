@@ -74,7 +74,7 @@ th, td {
 <table>
   <tr>
     <th>Resource Name</th>
-    <th>Resource Description</th>
+    <th width="50%">Resource Description</th>
     <th>Resource URL</th>
     <th>Supported Methods</th>
     <th>Implemented</th>
@@ -267,7 +267,15 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+**During the functional testing phase, several critical errors were identified and promptly addressed, highliting the importance of functional testing in ensuring the reliability and integrity of the API.**
+
+🔷**Intensity Validation:** One significant issue uncovered during testing was the absence of intensity validation when updating workouts via the PUT method. While intensity validation was correctly implemented during workout creation, its omission during updates posed a risk of data corruption. Rectifying this oversight was crucial to maintaining data consistency and accuracy within the system.
+
+🔷**Missing Schema Validation for User Updates:** Another noteworthy finding was the absence of schema validation for user updates (PUT method). This gap meant that updates to user data were not being adequately validated, potentially leading to the ingestion of invalid or malformed data. Implementing schema validation in this context was essential to safeguarding data integrity and ensuring that only valid inputs were accepted.
+
+🔷**Incorrect Response Status Codes:** Additionally, functional testing revealed instances where incorrect HTTP response status codes were being returned by certain endpoints. For example, the HTTP PUT method was erroneously returning a status code of 200 instead of the expected 201 for successful updates. Correcting these mismatches ensured consistency and adherence to HTTP standards, enhancing the overall reliability and usability of our API.
+
+Through these testing experiences, insights were gained into the importance of thorough testing practices and the critical role they play in identifying and fixing potential issues before they impact users. 
 
 ---
 
@@ -397,10 +405,6 @@ The validation was added for all incoming data including "song_name", "song_arti
 - song_artist: string
 - song_genre: string
 - song_duration: number
-
-| <div style="width:600px">property</div> | description                           |
-| --------------------------------------- | ------------------------------------- |
-| `border-bottom-right-radius`            |  the shape of the bottom-riDefinesght |
 
 ---
 
