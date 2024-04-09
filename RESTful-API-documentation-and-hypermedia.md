@@ -60,8 +60,8 @@ Include a state diagram of your application, with all the application states. Ea
 </details>
 
 ---
-
-:pencil2: *Draw here your state machine diagram*
+### State Diagram
+![alt text](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/e3318b13-3d09-44b8-9376-9af9e1b101b5)
 
 ---
 ## Hypermedia implementation 
@@ -138,8 +138,25 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 ---
 
-:pencil2: <em>Write your text here </em>
+### ✅ Chosen Media Type
+[Mason](https://github.com/JornWildt/Mason) has been selected as the hypermedia type. selection of Mason was due to
 
+- Mason syntax are clear and firsthand knowledge was given in the excersies
+- Mason documents can use link relation namespaces to extend available link relations
+- Mason defines additional attributes for hypermedia controls
+
+### ✅ Custom link relations
+
+The relationship between workout plans and playlists, is that each workout plan has one associated playlist and each playlist has one associated playlist. This relationship cannot be fully described using the [IANA registry](https://www.iana.org/assignments/link-relations/link-relations.xhtml). closest match from the IANA registry was [related](https://www.rfc-editor.org/rfc/rfc4287.html) but does not fully describe the association between workout and playlist. 
+
+- Workoutplan : Custom link relation "workoutplan" to indicate the workout plan associated with a playlist.
+- Playlist : Custom link relation "playlist" to indicate the playlist associated with a workout plan
+- Workoutplan-by : This relation indicates that a workout plan is created by/for a user. [create-from](https://www.rfc-editor.org/rfc/rfc6861.html) from IANA was considard. but it does not explain the user - workoutplan relation correctly. 
+
+### ✅ Connectedness
+
+- There is a path from every state to every other state in the API. No lost or orphend states. 
+- Each state can be reached by following hypermedia links.
 
 ---
 
@@ -176,9 +193,8 @@ For all resources you must cover:
 
 ---
 
-
-:pencil2: <em>Put the link to your API documentation here</em>
-
+### link to the API documentation
+[http://localhost:5000/apidocs/](http://localhost:5000/apidocs/)
 
 ---
 
