@@ -123,6 +123,8 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on  the main errors you have solved thanks to the functional tests.*
 
+During the testing of the playlist resource, we discovered that the playlist name was not included in the response of the playlist GET request. We fixed the issue with the help of test response data. Testing also helped us to make sure the accessibility is there of the namespace associated with the custom controls embedded within the API responses. 	Tsting alslo gave us a assurance on the  HTTP status codes returned by the API endpoints are as expected. For example, responses with status code 200, 201, 400, 404, and 500 are returned in the correct way based on the case being tested.
+
 ---
 ## Justification on Hypermedia Implementation
 
