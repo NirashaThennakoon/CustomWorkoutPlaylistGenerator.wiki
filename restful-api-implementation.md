@@ -418,9 +418,10 @@ Explain your authentication scheme here. Describe the authentication requirement
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+||Iresh|| 
+||Kavindu|| 
+||Sonali|| 
+||Nirasha|| 
+
 
 

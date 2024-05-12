@@ -360,8 +360,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+||Iresh|| 
+||Kavindu|| 
+||Sonali|| 
+||Nirasha|| 
