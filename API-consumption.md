@@ -197,7 +197,10 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Add your diagrams here*
+:pencil2: 
+
+<img width="1369" alt="Screenshot 2024-05-12 at 21 07 32" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/326b6114-2af2-4b86-a412-98f6a535c9c1">
+
 
 ## Client implementation
 
@@ -230,7 +233,37 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+:pencil2: 
+
+### Login UI ###
+
+![Login-UI](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/d1c28628-0608-48c3-af0d-5e120fe9255f)
+
+### Register UI ###
+![Register-UI](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/bafac91a-db21-4122-895a-c49267162b0b)
+
+### Create Workout Plan UI ###
+![User-create-workout-plan-UI](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/16bf90b2-cf2f-4085-8698-e23e6aa69a34)
+
+### Admin Workout Managment UI ###
+![User-workout-management-UI](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/05a4eabc-1b62-478f-9275-1e64a4f145b2)
+
+### Admin Song Managment UI ###
+![Admin-song-management-UI](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/0233173c-29ca-4cfa-b71f-76ba68efaf83)
+
+### Admin Song Managment Show Playlist UI ###
+![Admin-song-management-show-playlists-UI](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/dbfa793c-d0c2-42e5-bd09-58ad2957b744)
+
+### Admin View All Songs UI ###
+![Admin-all-songs-UI](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/1488ef20-7b1b-4b46-a644-b3595b7bc541)
+4f-9f03-4cb5-909c-bfaf21e33749)
+
+### Admin View All Workouts UI ###
+![Admin-all-workouts-UI](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/a0f0a8ed-8ff4-41db-9fb8-acf7aa16aecf)
+
+### Admin View All Workouts With Plans UI ###
+![Admin-workout-included-plans-UI](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/c22cf89b-d3d6-4f7a-b4c7-008395915410)
+
 
 ---
 
