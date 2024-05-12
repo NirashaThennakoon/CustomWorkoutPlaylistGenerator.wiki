@@ -165,6 +165,20 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 :pencil2: *Add your diagrams here*
 
+![All wireframes](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/4665ca5e-1d60-4a85-9029-e2f23a8c9bf9)
+<img width="576" alt="Mobile Admin Song View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/f085ca9e-b19e-4067-9419-c2fe9daa2c95">
+<img width="576" alt="Mobile Admin Workout View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/cc897652-2721-4cc7-87a0-fffc8fc02bd2">
+<img width="576" alt="Mobile Login View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/6ee14638-00ba-4596-af4a-154ca6959367">
+<img width="576" alt="Mobile Regsiter View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/f6cd9744-e770-4975-8cb3-d6ba22d4e9c5">
+<img width="576" alt="User All Workout Plans Mobile View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/66e365d3-1f49-465c-8113-a980458e838f">
+<img width="1696" alt="User All Workout Plans Web View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/ca24b1f1-9f59-4399-b157-6029fd9c1b6c">
+<img width="576" alt="User Workout Plan Mobile View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/5d02dbab-4d5b-4f60-b467-aa1e8e6ab6ac">
+<img width="1696" alt="User Workout Plan Web View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/23b8f3c4-8dd6-42b7-8174-4628274e7488">
+<img width="1696" alt="Web Admin Song View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/d10df611-a85a-458d-8ebe-8d8bd48f57ea">
+<img width="1696" alt="Web Admin Workout View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/60c782d6-a89f-4e59-9c83-3d32c2368eb8">
+<img width="1696" alt="Web Login View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/213a0af1-9856-415f-9bda-405f1872484e">
+<img width="1696" alt="Web Register View" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/85445b2e-c6a8-42f8-bf5e-bd1c58a6488c">
+
 ---
 
 ### Screen workflow
