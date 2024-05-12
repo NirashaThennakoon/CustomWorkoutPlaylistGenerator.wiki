@@ -60,6 +60,43 @@ You must provide a description of the application. You must clarify which are th
 
 ---
 :pencil2: *Write here your application description*
+```
+  ____          _                   __        __         _               _        
+ / ___|   _ ___| |_ ___  _ __ ___   \ \      / /__  _ __| | _____  _   _| |_      
+| |  | | | / __| __/ _ \| '_ ` _ \   \ \ /\ / / _ \| '__| |/ / _ \| | | | __|     
+| |__| |_| \__ \ || (_) | | | | | |   \ V  V / (_) | |  |   < (_) | |_| | |_      
+ \____\__,_|___/\__\___/|_| |_| |_| ___\_/\_/ \___/|_|  |_|\_\___/ \__,_|\__|     
+|  _ \| | __ _ _   _| (_)___| |_   / ___| ___ _ __   ___ _ __ __ _| |_ ___  _ __  
+| |_) | |/ _` | | | | | / __| __| | |  _ / _ \ '_ \ / _ \ '__/ _` | __/ _ \| '__| 
+|  __/| | (_| | |_| | | \__ \ |_  | |_| |  __/ | | |  __/ | | (_| | || (_) | |    
+|_|   |_|\__,_|\__, |_|_|___/\__|  \____|\___|_| |_|\___|_|  \__,_|\__\___/|_|    
+               |___/                                                                
+```
+Custom workout playlist generator provides the user with the ability to generate a song playlist based on their workout routine and workout plan automatically. Playing music while working out is a very common habit of humans. But it takes considerable amount of time to create a playlist to fit the timing and space. This is where the Custom workout playlist generator provide an easy ay if generating a playlist with a click without a hassle. 
+
+## Functionality and the RESTful API
+### User Management: 
+Users can register and log in to the application to access features. 
+### Workout Management:
+- Users can view individual workouts and workout items. access collections of workouts 
+- Administrators can create, update, and delete workouts through appropriate API endpoints.
+- The API provides controls for managing workouts, (GET, PUT, POST, and DELETE methods)
+### Workout Plan Management:
+- Users can manage workout plans, including creation, updating, and deletion.
+- Workout plans consist of a collection of workouts tailored to specific fitness goals or routines.
+- The API offers endpoints for handling workout plans, allowing users to access, create, update, and delete plans.
+
+### Song and Playlist Management:
+- Users can manage songs and playlists associated with their workout sessions.
+- The API provides endpoints for managing songs, playlists, and their relationships, enabling users to create, update, and delete them as needed.
+- Administrators can create, update, and delete songs through appropriate API endpoints.
+
+### User Authentication and Authorization:
+- The application requires user authentication via email and password.
+- Authentication middleware ensures that only authorized users can access certain endpoints and functionalities.
+- API key validation ensures secure access to the application's resources.
+
+
 
 ---
 
@@ -81,6 +118,31 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 
 :pencil2: *Draw your diagram here including a discussion of use cases*
+
+:pencil2: *Draw your diagram here including a discussion of use cases*
+![use case diagram](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/f4e54be7-b50b-4947-ad10-ef61bc163566)
+
+| Use Case            | API Resource                |
+|---------------------|-----------------------------|
+| Register            | User Registration           |
+| Login               | User Login                  |
+| View Workouts       | Workouts Collection         |
+| View Workout Details| Workout Item                |
+| Create Workout Plan | Workout Plan Creator        |
+| View Workout Plan   | Workout Plan Resource       |
+| Create Playlist     | Playlist Creation           |
+| View Playlist       | Playlist Resource           |
+| Add Song            | Songs Collection            |
+| Modify Song         | Song Item                   |
+| Remove Song         | Song Item                   |
+| Create Workout      | Workouts Collection         |
+| Edit Workout        | Workout Item                |
+| Delete Workout      | Workout Item                |
+| Modify Playlist     | Playlist Item               |
+| Delete Playlist     | Playlist Item               |
+| Modify Workout Plan | Workout Plan Item           |
+| Delete Workout Plan | Workout Plan Item           |
+
 
 ---
 
@@ -178,7 +240,19 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: *Write your description here*
+:pencil2: 
+### Goals
+
+The primary goal of the Auxiliary service is to provide users with access to songs which can be used for **meditation**. Users can filter songs based on their preferred genre to find the songs es that suit their requirements.
+
+### API Interaction
+The service interacts with the Custom Workout Playlist Genereator RESTful API to retrieve data about meditation songs. Auxiliary service utilizes the **MeditationResource** and **SongResource** endpoints to access song information.
+
+
+### Functionality
+
+- **Retrieve Meditation Songs :** Users can retrieve a list of available meditation songs.
+- **Filter Songs by Genre:** Users can filter songs by specifying a genre, allowing them to find songs that match their preferences.
 
 ---
 
