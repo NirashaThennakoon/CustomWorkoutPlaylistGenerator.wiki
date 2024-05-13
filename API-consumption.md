@@ -115,12 +115,14 @@ Provide a use case diagram of your application. For each case, specify which is 
 </details>
 
 ---
+### References ###
+Follwing repo has been reffered when implemeting the application.
+https://github.com/enkwolf/pwp-course-sensorhub-api-example/blob/master/sensorhub/static/admin.js
 
-
-:pencil2: *Draw your diagram here including a discussion of use cases*
-
-:pencil2: *Draw your diagram here including a discussion of use cases*
+:pencil2: 
 ![use case diagram](https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/f4e54be7-b50b-4947-ad10-ef61bc163566)
+
+There are two main users, Admin and Standard user. Each of the user type can perform various actions based on the user type. 
 
 | Use Case            | API Resource                |
 |---------------------|-----------------------------|
