@@ -363,7 +363,6 @@ Provide a diagram that shows how the service communicates with other parts in th
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-
 |Client|Kavindu|10| 
 |Aux service|Sonali|10| 
 |Client|Nirasha|10| 
