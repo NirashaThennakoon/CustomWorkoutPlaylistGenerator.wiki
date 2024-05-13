@@ -6,7 +6,10 @@
 </summary>
 
 <bloquote>
-List here all what can be consired as extra work.
+- [x] MySQL database is hosted in AWS RDS. Two seperate instanses for application and testing.
+- [x] Responsive GUI client has been implemented
+- [x] Detaiiled Dcoumentation has been created with a-z process explnation
+- [x] Auth Middleware has been implemented
 </bloquote>
 
 </details>

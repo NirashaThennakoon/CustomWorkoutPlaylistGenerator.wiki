@@ -191,9 +191,9 @@ This exploration of the Spotify API serves as a valuable reference point for our
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-||Iresh|| 
-||Kavindu|| 
-||Sonali|| 
-||Nirasha|| 
+|Research|Iresh|10| 
+|Documentation|Kavindu|10| 
+|Research|Sonali|10| 
+|Documentation|Nirasha|10| 
 
 Detailed description of the work breakdown will be added in due time.

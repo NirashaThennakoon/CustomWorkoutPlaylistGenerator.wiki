@@ -203,7 +203,7 @@ The Song model represents a musical track in a database, with attributes includi
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-||Iresh|| 
-||Kavindu|| 
-||Sonali|| 
-||Nirasha|| 
+|Research & Implementation|Iresh|15| 
+|Research & Implementation|Kavindu|15| 
+|Research & Implementation|Sonali|15| 
+|Research & Implementation|Nirasha|15| 

@@ -203,8 +203,8 @@ For all resources you must cover:
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-||Iresh|| 
-||Kavindu|| 
-||Sonali|| 
-||Nirasha|| 
 
+|Hypermedia|Kavindu|15| 
+|Hypermedia|Sonali|15| 
+|Testing|Nirasha|15| 
+|Documenbtation|Iresh|15| 

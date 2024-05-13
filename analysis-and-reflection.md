@@ -148,10 +148,11 @@ Make sincere comments about the course. How this course could be improved? What 
 - 🔵 Exercise sessions were very lengthy and provide great help in understanding the content. However, the hypermedia exercise was ambiguous and caused a lot of confusion regarding the way it’s written. It would be great to re-structure it as the others.
 ---
 
+
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-||Iresh|| 
-||Kavindu|| 
-||Sonali|| 
-||Nirasha|| 
+|All|Iresh|2| 
+|All|Kavindu|2| 
+|All|Sonali|2| 
+|All|Nirasha|2| 
