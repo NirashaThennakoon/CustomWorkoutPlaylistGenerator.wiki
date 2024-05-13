@@ -319,7 +319,9 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+:pencil2: 
+<img width="1206" alt="Screenshot 2024-05-13 at 10 59 11" src="https://github.com/Death-RAW/Java-To-Javascript-Code-To-Code-Translator/assets/61182412/9fb522c6-e2e4-4c05-8ef2-7210b0486f21">
+
 
 ---
 ## Auxiliary service implementation
